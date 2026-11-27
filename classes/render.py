@@ -55,6 +55,7 @@ class Render:
         for theme in THEMES:
             formatter = ImageFormatter(
                 style=theme.theme,
+                font_name=FONT_NAME,
                 font_size=FONT_SIZE,
                 line_numbers=False,
                 image_pad=IMAGE_PADDING,
