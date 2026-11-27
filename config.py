@@ -1,5 +1,8 @@
+from pathlib import Path
+
 # Configurações visuais
-FONT_NAME = "Bitstream Vera Sans Mono"
+# Fonte embutida no projeto (não precisa estar instalada no sistema)
+FONT_NAME = str(Path(__file__).parent / "fonts" / "JetBrainsMonoNLNerdFontMono-Regular.ttf")
 FONT_SIZE = 16
 IMAGE_PADDING = 20
 

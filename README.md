@@ -29,10 +29,7 @@ Generate syntax-highlighted PNG images from source files, using Catppuccin theme
 
 - Python 3.10+ (recommended)
 - Dependencies in `requirements.txt`
-- Font installed on your system:
-  - `JetBrainsMonoNL Nerd Font Mono`
-
-If the font is missing, image generation may fail depending on your environment.
+- No system font required: the font is bundled in `fonts/` and loaded by file path (`FONT_NAME` in `config.py`).
 
 ## Install
 
