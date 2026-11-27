@@ -2,12 +2,15 @@ from pathlib import Path
 import csv
 
 from classes.render import Render
+from classes.uploader import Uploader
+from classes.listtheme import ListTheme
 
 # Diretórios
 INPUT_DIR = Path("source")
 OUTPUT_DIR = Path("dataset")
 
 render = Render(INPUT_DIR, OUTPUT_DIR)
+uploader = Uploader()
 
 # Extensões aceitas
 SUPPORTED_EXTENSIONS = {
@@ -19,7 +22,11 @@ SUPPORTED_EXTENSIONS = {
     ".h": "C",
 }
 
+LANGUAGES = ["PHP", "Java", "Go", "Rust", "C"]
+
 def main():
+    # uploader.uploadImagesFromListThemes(LANGUAGES)
+
     if not INPUT_DIR.exists():
         print(f"[ERROR] Diretório não encontrado: {INPUT_DIR}")
         return
@@ -39,7 +46,11 @@ def main():
 
         relative_path = source_file.relative_to(INPUT_DIR)
 
-        render.renderCode(source_file, relative_path, language)
+        listtheme = ListTheme(language)
+
+        render.renderCode(source_file, relative_path, language, listtheme)
+
+        uploader.listthemes.append(listtheme)
 
     # Salva um CSV para identificar a origem de cada imagem.
     manifest_file = OUTPUT_DIR / "manifest.csv"
@@ -62,7 +73,6 @@ def main():
     print("\nProcessamento concluído!")
     print(f"Imagens geradas: {len(render.manifest)}")
     print(f"Manifest: {manifest_file}")
-
 
 if __name__ == "__main__":
     main()

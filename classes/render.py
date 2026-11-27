@@ -6,6 +6,7 @@ from pygments.formatters import ImageFormatter
 from pygments.util import ClassNotFound
 
 from classes.theme import THEMES
+from classes.listtheme import ListTheme
 
 from config import FONT_SIZE, FONT_NAME, IMAGE_PADDING
 from utils import resizeImage
@@ -28,7 +29,8 @@ class Render:
     def renderCode(self, 
         source_file: Path,
         relative_path: Path,
-        language: str
+        language: str,
+        listtheme: ListTheme
     ):
         try:
             code = source_file.read_text(
@@ -64,9 +66,11 @@ class Render:
         
                 img = resizeImage(image)
         
-                output_file = output_folder / f"{theme.foldername + source_file.stem}.png"
+                output_file = output_folder / f"{source_file.stem + "_" + theme.foldername }.png"
         
                 img.save(output_file)
+
+                listtheme.add(output_file)
         
                 self.manifest.append({
                     "source_id": f"{language}/{relative_path.as_posix()}",
